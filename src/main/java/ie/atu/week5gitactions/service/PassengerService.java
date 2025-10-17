@@ -32,4 +32,24 @@ public class PassengerService {
         return p;
     }
 
+    public boolean delete(String id) {
+        for (Passenger p : store) {
+            if (p.getPassengerId().equals(id)) {
+                store.remove(p);
+                break;
+            }
+        }
+    }
+
+    public Optional<Passenger> update(String id, Passenger updatedPassenger) {
+        for (int i = 0; i < store.size(); i++) {
+            Passenger current = store.get(i);
+            if (current.getPassengerId().equals(id)) {
+                updatedPassenger.setPassengerId(id);
+                store.set(i, updatedPassenger);
+                return Optional.of(updatedPassenger);
+            }
+        }
+        return Optional.empty();
+    }
 }
