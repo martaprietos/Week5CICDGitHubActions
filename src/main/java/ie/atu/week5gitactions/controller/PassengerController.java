@@ -15,9 +15,11 @@ import java.util.Optional;
 
 public class PassengerController {
     private final PassengerService service;
+    private final PassengerService passengerService;
 
-    public PassengerController(PassengerService service) {
+    public PassengerController(PassengerService service, PassengerService passengerService) {
         this.service = service;
+        this.passengerService = passengerService;
     }
 
     @GetMapping
@@ -43,4 +45,25 @@ public class PassengerController {
                 .body(created);
     }
 
-}
+    @DeleteMapping("/api/passengers/{id}")
+    public ResponseEntity<String> delete(@PathVariable String id) {
+        boolean deleted = service.delete(id);
+        if (deleted) {
+            return ResponseEntity.ok("User deleted");
+        } else {
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    @PutMapping("/api/passengers/{email}")
+    public ResponseEntity<Passenger> update(@PathVariable String email) {
+        Optional<Passenger> maybe = service.findById(email);
+        if (maybe.isPresent()) { //if email is present, return object
+            return ResponseEntity.ok(maybe.get());
+        } else{
+            email = maybe.get().getEmail(); //replace old email
+            }
+            return ResponseEntity.notFound().build();
+        }
+    }
+
