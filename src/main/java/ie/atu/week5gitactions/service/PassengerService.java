@@ -33,23 +33,24 @@ public class PassengerService {
     }
 
     public boolean delete(String id) {
-        for (Passenger p : store) {
-            if (p.getPassengerId().equals(id)) {
-                store.remove(p);
-                break;
+        for (Passenger p : store) { //for each instance of passenger in store
+            if (p.getPassengerId().equals(id)) { //if the id matches a passenger
+                store.remove(p); //remove passenger
+                return true; //return true if passenger is deleted
             }
         }
+        return false; //if passenger id doesn't exist, return false; failed deletion
     }
 
-    public Optional<Passenger> update(String id, Passenger updatedPassenger) {
-        for (int i = 0; i < store.size(); i++) {
-            Passenger current = store.get(i);
-            if (current.getPassengerId().equals(id)) {
-                updatedPassenger.setPassengerId(id);
-                store.set(i, updatedPassenger);
-                return Optional.of(updatedPassenger);
+    public Optional<Passenger> update(String id, String newEmail) {
+        for (int i = 0; i < store.size(); i++) { //search through the whole array
+            if (store.get(i).getPassengerId().equals(id)) {//for each passenger at index i, check if ids match
+                Passenger p = store.get(i); //get the object back
+                p.setEmail(newEmail); //set the new email using setter
+                store.set(i, p);//update the list at i with modified object
+                return Optional.of(p); //return updated passenger
             }
         }
-        return Optional.empty();
+        return Optional.empty(); //return empty if there is no match
     }
 }
