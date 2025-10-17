@@ -48,22 +48,20 @@ public class PassengerController {
     @DeleteMapping("/api/passengers/{id}")
     public ResponseEntity<String> delete(@PathVariable String id) {
         boolean deleted = service.delete(id);
-        if (deleted) {
-            return ResponseEntity.ok("User deleted");
+        if (deleted) { //if true is returned
+            return ResponseEntity.noContent().build(); //204 no content
         } else {
-            return ResponseEntity.notFound().build();
+            return ResponseEntity.notFound().build(); //404 not found
         }
     }
 
     @PutMapping("/api/passengers/{email}")
-    public ResponseEntity<Passenger> update(@PathVariable String email) {
-        Optional<Passenger> maybe = service.findById(email);
-        if (maybe.isPresent()) { //if email is present, return object
+    public ResponseEntity<Passenger> update(@PathVariable String id,  @Valid @RequestBody String newEmail) {
+        Optional<Passenger> maybe = service.update(id, newEmail);
+        if (maybe.isPresent()) { //if email is present, return 200 with updated passenger
             return ResponseEntity.ok(maybe.get());
-        } else{
-            email = maybe.get().getEmail(); //replace old email
-            }
-            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.notFound().build();//if not, return 404 not found
         }
     }
 
