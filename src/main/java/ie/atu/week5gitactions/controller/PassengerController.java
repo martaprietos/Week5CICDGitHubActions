@@ -45,7 +45,7 @@ public class PassengerController {
                 .body(created);
     }
 
-    @DeleteMapping("/api/passengers/{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<String> delete(@PathVariable String id) {
         boolean deleted = service.delete(id);
         if (deleted) { //if true is returned
@@ -55,8 +55,8 @@ public class PassengerController {
         }
     }
 
-    @PutMapping("/api/passengers/{email}")
-    public ResponseEntity<Passenger> update(@PathVariable String id,  @Valid @RequestBody String newEmail) {
+    @PutMapping("/{id}")
+    public ResponseEntity<Passenger> update(@PathVariable String id, @Valid @RequestParam String newEmail) {
         Optional<Passenger> maybe = service.update(id, newEmail);
         if (maybe.isPresent()) { //if email is present, return 200 with updated passenger
             return ResponseEntity.ok(maybe.get());

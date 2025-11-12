@@ -46,4 +46,32 @@ class PassengerServiceTest {
                  .email("bob@ex.com)")
                  .build()));
      }
+
+    @Test
+    void delete(){
+        service.create(new Passenger("P1", "Bob", "bob@atu.ie"));
+        boolean response = service.delete("P1");
+        assertTrue(response);
+    }
+
+    @Test
+    void deleteFail(){
+        boolean response = service.delete("P1");
+        assertFalse(response);
+    }
+
+    @Test
+    void updateEmailTest(){
+        service.create(new Passenger("P1", "Bob", "bob@atu.ie"));
+        Optional<Passenger> found = service.update("P1", "mikeG@atu.ie");
+        assertTrue(found.isPresent());//make sure id is there
+        assertEquals("mikeG@atu.ie",found.get().getEmail());
+    }
+
+    @Test
+    void updateEmailTestFail(){
+        service.create(new Passenger("P1", "Mike", "mike@atu.ie"));
+        assertThrows(IllegalArgumentException.class, () ->
+                service.update("P2", "mikeG@atu.ie"));//incorrect id to force fail
+    }
 }
