@@ -15,4 +15,28 @@ public class Passenger {
 
     @NotBlank @Email
     private String email;
+
+    public @NotBlank @Size(max = 40) String getPassengerId() {
+        return passengerId;
+    }
+
+    public void setPassengerId(@NotBlank @Size(max = 40) String passengerId) {
+        this.passengerId = passengerId;
+    }
+
+    public @NotBlank @Size(max = 60) String getName() {
+        return name;
+    }
+
+    public void setName(@NotBlank @Size(max = 60) String name) {
+        this.name = name;
+    }
+
+    public @NotBlank @Email String getEmail() {
+        return email;
+    }
+
+    public void setEmail(@NotBlank @Email String email) {
+        this.email = email;
+    }
 }
