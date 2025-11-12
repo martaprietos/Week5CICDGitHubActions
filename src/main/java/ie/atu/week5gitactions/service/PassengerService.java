@@ -51,6 +51,6 @@ public class PassengerService {
                 return Optional.of(p); //return updated passenger
             }
         }
-        return Optional.empty(); //return empty if there is no match
+        throw new IllegalArgumentException("ID does not exist");//return IAE if id is not found
     }
 }
